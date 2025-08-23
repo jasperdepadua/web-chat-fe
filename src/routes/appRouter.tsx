@@ -9,17 +9,12 @@ interface AppRouterProps {
   isAuthenticated?: boolean;
 }
 
-const AppRouter: React.FC<AppRouterProps> = ({ 
-  isAuthenticated = false 
-}) => {
+const AppRouter: React.FC<AppRouterProps> = ({ isAuthenticated = false }) => {
   const renderRoute = (route: RouteConfig) => {
     const { path, component, isProtected, children } = route;
 
     const routeElement = isProtected ? (
-      <ProtectedRoute 
-        component={component} 
-        isAuthenticated={isAuthenticated} 
-      />
+      <ProtectedRoute component={component} isAuthenticated={isAuthenticated} />
     ) : (
       <LazyRoute component={component} />
     );
@@ -33,8 +28,8 @@ const AppRouter: React.FC<AppRouterProps> = ({
 
   return (
     <Routes>
-      <Route element={<MainLayout />}>
-      {routeConfig.map(renderRoute)}
+      <Route element={<MainLayout isAuthenticated={isAuthenticated} />}>
+        {routeConfig.map(renderRoute)}
       </Route>
     </Routes>
   );

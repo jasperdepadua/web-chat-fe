@@ -1,3 +1,4 @@
+import Spinner from '@/components/ui/Spinner';
 import { Suspense, type ComponentType, type LazyExoticComponent } from 'react';
 
 interface LazyRouteProps {
@@ -6,9 +7,9 @@ interface LazyRouteProps {
   fallback?: React.ReactNode;
 }
 
-export const LazyRoute: React.FC<LazyRouteProps> = ({ 
-  component: Component, 
-  fallback = <div>Loading...</div> 
+export const LazyRoute: React.FC<LazyRouteProps> = ({
+  component: Component,
+  fallback = <Spinner />,
 }) => {
   return (
     <Suspense fallback={fallback}>

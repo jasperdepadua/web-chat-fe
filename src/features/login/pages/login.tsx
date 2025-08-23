@@ -1,7 +1,7 @@
 const Login = () => {
   return (
     <div>
-      <h1>Login Page</h1>
+      <h1 className="text-primary-foreground">Login Page</h1>
     </div>
   );
 };
